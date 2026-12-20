@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The last letter</title>
+<meta name="claude:search" content="A quiet, muted page styled as a sealed paper envelope labelled The last letter. Tapping it opens the flap and reveals a long personal letter from Aarushi to Ritisha, with a small gallery of photos below. Dark, sober, paper-and-ink look.">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Special+Elite&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#d9d6d0; --ink:#2b2a28; --soft:#6b6862; --paper:#ece8df; --paper2:#ddd8cc; --flap:#cfc9bb; --line:#b9b3a5; --seal:#5a2f2f;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){--bg:#161616; --ink:#d8d4ca; --soft:#8c887f; --paper:#cfc9bb; --paper2:#b9b3a4; --flap:#a9a393; --line:#3a3936; --seal:#6b3a3a;}
+}
+:root[data-theme="dark"]{--bg:#161616; --ink:#d8d4ca; --soft:#8c887f; --paper:#cfc9bb; --paper2:#b9b3a4; --flap:#a9a393; --line:#3a3936; --seal:#6b3a3a;}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Cormorant Garamond',Georgia,serif;min-height:100vh}
+#stage{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;padding:24px;transition:opacity 1s ease}
+#stage.gone{opacity:0;pointer-events:none}
+.hint{font-family:'Special Elite','Courier New',monospace;font-size:.8rem;letter-spacing:.2em;color:var(--soft);text-transform:uppercase}
+.env{position:relative;width:min(340px,86vw);aspect-ratio:1.5;cursor:pointer;perspective:900px;background:none;border:0;padding:0}
+.env .back{position:absolute;inset:0;background:var(--paper2);box-shadow:0 18px 40px rgba(0,0,0,.35)}
+.env .note{position:absolute;left:8%;right:8%;top:8%;height:80%;background:var(--paper);transition:transform 1s ease .5s}
+.env .front{position:absolute;inset:0;background:linear-gradient(135deg,transparent 49.6%,var(--line) 50%,var(--paper) 50.4%) left/50% 100% no-repeat,linear-gradient(225deg,transparent 49.6%,var(--line) 50%,var(--paper) 50.4%) right/50% 100% no-repeat;z-index:3;pointer-events:none}
+.env .flap{position:absolute;left:0;right:0;top:0;height:58%;background:var(--flap);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .7s ease,z-index 0s .35s;z-index:4}
+.env .title{position:absolute;left:0;right:0;bottom:12%;text-align:center;z-index:5;font-family:'Special Elite',monospace;font-size:clamp(.85rem,3.6vw,1.05rem);letter-spacing:.12em;color:#2b2a28;transition:opacity .4s}
+.env .seal{position:absolute;left:50%;top:50%;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;background:var(--seal);z-index:6;box-shadow:inset 0 0 0 3px rgba(0,0,0,.2);transition:opacity .3s}
+.env.open .flap{transform:rotateX(180deg);z-index:1}
+.env.open .note{transform:translateY(-38%)}
+.env.open .title,.env.open .seal{opacity:0}
+.env:focus-visible{outline:1px solid var(--soft);outline-offset:8px}
+
+#reader{display:none;opacity:0;transition:opacity 1.2s ease;padding:56px 20px 80px}
+#reader.show{display:block}
+#reader.in{opacity:1}
+.sheet{max-width:680px;margin:0 auto;background:var(--paper);color:#2b2a28;padding:clamp(28px,6vw,64px);box-shadow:0 20px 50px rgba(0,0,0,.35);background-image:repeating-linear-gradient(transparent 0 31px,rgba(0,0,0,.05) 31px 32px)}
+.sheet h1{font-family:'Special Elite','Courier New',monospace;font-weight:400;font-size:1rem;letter-spacing:.25em;text-transform:uppercase;text-align:center;margin:0 0 36px;color:#4a4842}
+.sheet p{font-size:1.28rem;line-height:1.6;margin:0 0 1.15em}
+.sheet .sign{text-align:right;font-style:italic;margin-top:2em}
+.shout{text-transform:none}
+.photos{max-width:680px;margin:48px auto 0}
+.photos h2{font-family:'Special Elite',monospace;font-weight:400;font-size:.85rem;letter-spacing:.25em;text-transform:uppercase;color:var(--soft);text-align:center;margin:0 0 20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:18px}
+.slot{position:relative;aspect-ratio:4/5;background:var(--paper);border:8px solid var(--paper);box-shadow:0 10px 24px rgba(0,0,0,.35);display:flex;align-items:center;justify-content:center;overflow:hidden;cursor:pointer}
+.slot img{width:100%;height:100%;object-fit:cover;filter:grayscale(.85) sepia(.15) contrast(.95)}
+.slot span{font-family:'Special Elite',monospace;font-size:.75rem;letter-spacing:.15em;color:#6b6862;text-transform:uppercase}
+.slot input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.end{text-align:center;color:var(--soft);font-style:italic;margin-top:48px}
+@media print{#stage{display:none}#reader{display:block;opacity:1}}
+</style>
+</head>
+<body>
+<section id="stage" aria-label="Envelope">
+  <button class="env" id="env" aria-label="Open the envelope">
+    <div class="back"></div>
+    <div class="note"></div>
+    <div class="front"></div>
+    <div class="flap"></div>
+    <div class="seal"></div>
+    <div class="title">The last letter</div>
+  </button>
+  <div class="hint" id="hint">tap to open</div>
+</section>
+
+<main id="reader">
+  <article class="sheet">
+    <h1>The last letter</h1>
+    <p>Heyyy Ritisha, Aarushi this side and obviously we aren't talking and won't be in future too but I really wanted to tell you my side of the friendship not for any validation or something but to let you know who the real Ritisha is.</p>
+    <p>So remember when we first started talking then to 28 May 2025 when you said I left Ridam and Venika will you accept me now and from there we became best friends with whatever your reasons you told me that you felt left out in that trio and then only you started hating Ridam for the most stupid reasons right like removing someone from groups and all then you agreed to adjust with them on trip too fine till here then one random bio lab period dayum besties again and throughout all this you started hating Akshita because you thought she was selfish, didn't care about anyone but her, fights a lot and all fine then from you and Ridam forming to besties again dayum a lot right in just 2 years?</p>
+    <p>Now let's get back you left them because you felt left out with them and that one fight on WhatsApp call which you absolutely didn't like, hahaha isn't it funny how we promise ourselves to never become like someone we hate but we eventually end up becoming like them only, you became exactly that for me, You made me feel left out every single time you got extra with other people, now you might be thinking again this bitch is jealous of me and Ridam and all stuff but dude wasn't I SUPPOSED to be your BEST friend, It was fine when it was sometimes but then till trip this year, you were crying that I was ignoring you that was because you were forgetting me for her and I could never blame her because it was always clear that you and her have become best friends, you knew it from the first time only that it hurted me and I choose to ignore you.</p>
+    <p>It wouldn't have been a problem if you have would have simply told me that she is your best friend and I am your close friend but it hurted me a lot as a best friend like you were giving her priority over me you guys vibe better and it's great not my problem but then don't give me bestie tags pleasee I am sorry I hurt you then and always every single time when I choose to ignore you because you were happier with someone else.</p>
+    <p>Believe it or not I truly loved and supported you like a real sister gave you priority over every other friend this a characteristic of a people pleaser like you who couldn't give me top priority but still feel bad for treating me that way, I was always there from the time we became best friends at least about whatever you told me and I felt it, when you felt Rhythm went to cafes with you just for boyfie, I was helping YOUR bestie figure her life outttt for some part at least, whenever RITISHA NEEDED AARUSHI WAS THERE BECAUSE YOU WERE EXPRESSIVE, I WASN'T NEVER AND I ALWAYS TOLD YOU THAT BUT WHEN AARUSHI NEEDED RITISHA RITISHA WAS WITH CHARLEEN, MAHIMEET, RIDAM AND JAAIIZZMEEN YOU WERE A BESTFRIEND TO EVERYONE NOT ME. I ALWAYS TOLD YOU I AM POSSESSIVE VERY POSSESSIVE YOU NEVER CARED OR MAYBE YOU DID BUT NOT ENOUGH FOR ME.</p>
+    <p>You thought I never noticed stuff right? You being on calls with Ridam without even giving me a hint of it, talking about me too this has always been your fault dude you talked with me about Rhythm, Sukhman, Akshita, Ridam and Venika but instead of fixing it all with an actual convo on the topic you choose to ignore so ya maybe I don't wanna be alone, I don't wanna hurt them do you even remember all the times they hurt you?! I was there for you Ritisha remember that but you choose to be the bigger person for others, I never had the intention to hurt you, it was always to make you realise that I am not your bestfriend others are. Don't change yourself but just be more careful of your people, I love you as a human being but being too kind with other people makes you lose important people in your life sometimes,</p>
+    <p>Our friendship wasn't perfect, we have had moments where I was wrong, you were wrong but it was hurting me and I had to leave it that is why I choose to spend at least my last day alone. Someone's else best friend had literally HAD to come sit with me because she noticed and my own bestfriend called the person sitting right next to me and didn't even notice me now you might I thought you wanted to study and all but intentions matter, you might even say that that day you wanted to sit with me but Tanveer came first because I noticed you and Ridam were going to sit together and her called me first so I am not a person to sit where I am not valued at all,</p>
+    <p>You don't need to reply to this letter and I am not expecting any reply I wanted you to know who the real Ritisha is behind that angel like mask, to save random people you hurt your people and most importantly yourself by not speaking up.</p>
+    <p>As for the video, I will send that to Venika, she will send it to you.</p>
+  </article>
+
+</main>
+
+<script>
+(function(){
+  var env=document.getElementById('env'),stage=document.getElementById('stage'),reader=document.getElementById('reader'),hint=document.getElementById('hint'),opened=false;
+  env.addEventListener('click',function(){
+    if(opened)return; opened=true;
+    env.classList.add('open'); hint.style.opacity=0;
+    setTimeout(function(){stage.classList.add('gone')},1900);
+    setTimeout(function(){
+      stage.style.display='none';
+      reader.classList.add('show');
+      window.scrollTo(0,0);
+      requestAnimationFrame(function(){requestAnimationFrame(function(){reader.classList.add('in')})});
+    },2900);
+  });
+})();
+</script>
+</body>
+</html>
